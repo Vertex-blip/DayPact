@@ -3,9 +3,11 @@
 ## 7 December 2026 — embedded AITU classroom map
 
 - Each campus lesson opens its room, teacher, time and a highlighted floor plan inside the existing lesson sheet. Full-week/day/week/search entry points share the same details component. The map follows dated room overrides, supports pan/pinch/keyboard zoom and whole-floor view, and uses the existing Kazakh/Russian and light/dark settings.
-- Real floor geometry and 258 room identifiers are bundled from the MIT-licensed Yuujiso/aitumap source. The generator pins source hashes and allows only passive SVG geometry/text. No iframe, external scripts, trackers, new dependencies or broader CSP are introduced. Private timetable data stays in DayPact.
+- Real floor geometry and 258 room identifiers are bundled from the MIT-licensed Yuujiso/aitumap source. The generator pins source hashes and allows only passive SVG geometry/text. No iframe, external scripts, trackers, new map dependencies or broader CSP are introduced. Private timetable data stays in DayPact.
 - Exact codes take priority. A unique block/room-number fallback visibly discloses suffix differences, including timetable 221K versus source 221P. Unknown/ambiguous rooms have no guessed highlight. The UI discloses the source plan's 2023 date.
 - Thirty focused tests cover room/floor matching, malformed input, source-label differences and passive SVG/index integrity. Seven browser groups cover actual geometry, changed classroom/floor, touch pinch, mouse/keyboard navigation, KK/RU, dark/light at 320/375 px, unknown/unsafe input, offline reads and focus return. No runtime errors or third-party map requests were observed.
+- Eleven existing study browser groups still pass. Live verification on Cloudflare passed 27 checks with two disposable Firebase accounts: identity isolation, room/floor/teacher display, strict CSP, no external map requests, and a full offline page reload followed by opening the classroom map. Both test accounts and their data were deleted; the real owner's account and timetable were untouched.
+- Release dependency audit identified newly published WebSocket advisories. Updated Wrangler to 4.171.0, matching Miniflare/Workers types to the 2026-12-01 release, and compatible transitive `websocket-driver` to 0.8.3; `ws` is now 8.23.1. Firebase is unchanged and no security override or forced peer installation was needed. The resulting npm audit reports zero vulnerabilities.
 
 ## 23 November 2026 — private study timetable
 
