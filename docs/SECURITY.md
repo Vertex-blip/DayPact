@@ -4,6 +4,8 @@ This document records implemented controls and remaining production checks. It i
 
 ## Authentication and trust boundaries
 
+The AITU classroom viewer uses reviewed, bundled static floor geometry. No iframe, third-party JavaScript, analytics or runtime SVG download receives classroom, teacher, account or timetable data. User room text is parsed for lookup in a fixed local index and is never interpolated into HTML or a CSS selector. SVG assets exclude active elements, event handlers and external references; regression tests enforce that constraint. Existing CSP and API authorization rules remain unchanged. The public building geometry is not a user's private timetable; study records remain identity-scoped.
+
 - Firebase tokens are verified against Google's signing keys, RS256, the configured audience/issuer, required claims, expiry and bounded integer issue/authentication timestamps.
 - Every authenticated request also performs a live Firebase account lookup. Disabled, deleted, unverified and revoked accounts are rejected. Revocation is compared against `auth_time`; malformed metadata and provider outages fail closed. Account email comes from the verified lookup.
 - Firebase handles passwords; D1 does not store them. There is no request-controlled UID override, development-login endpoint or environment authentication bypass. Test authentication is explicit in-process dependency injection.

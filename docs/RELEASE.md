@@ -1,5 +1,12 @@
 # DayPact release verification
 
+## 7 December 2026 — embedded AITU classroom map
+
+- Each campus lesson opens its room, teacher, time and a highlighted floor plan inside the existing lesson sheet. Full-week/day/week/search entry points share the same details component. The map follows dated room overrides, supports pan/pinch/keyboard zoom and whole-floor view, and uses the existing Kazakh/Russian and light/dark settings.
+- Real floor geometry and 258 room identifiers are bundled from the MIT-licensed Yuujiso/aitumap source. The generator pins source hashes and allows only passive SVG geometry/text. No iframe, external scripts, trackers, new dependencies or broader CSP are introduced. Private timetable data stays in DayPact.
+- Exact codes take priority. A unique block/room-number fallback visibly discloses suffix differences, including timetable 221K versus source 221P. Unknown/ambiguous rooms have no guessed highlight. The UI discloses the source plan's 2023 date.
+- Thirty focused tests cover room/floor matching, malformed input, source-label differences and passive SVG/index integrity. Seven browser groups cover actual geometry, changed classroom/floor, touch pinch, mouse/keyboard navigation, KK/RU, dark/light at 320/375 px, unknown/unsafe input, offline reads and focus return. No runtime errors or third-party map requests were observed.
+
 ## 23 November 2026 — private study timetable
 
 Follow-up: Study now opens a separate **full schedule** view by default. Its compact two-column matrix shows all seven days in one phone viewport for the supplied timetable; times and rooms stay visible, subject names open in details, and larger timetables can scroll without clipping. Online occurrences are excluded from this quick view and its search. Day/week/calendar remain available. Ordinary Study navigation clears old notification dates, while notification links still open the requested day. Local browser regressions cover mobile layouts, full-view search, a campus-only timetable, dated overrides/holidays, offline reads and private-session locking. The owner's explicitly requested online lesson removal was applied only to their version-checked document, with associated reminder cursor recomputed and obsolete queued reminders invalidated. Private local previews verified actual room strings at 375×812 and 390×844 without vertical scrolling or hidden rooms; private screenshots remain ignored.

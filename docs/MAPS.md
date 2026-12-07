@@ -1,4 +1,14 @@
-# Astana offline map
+# DayPact maps
+
+## AITU classroom map
+
+Study lesson details embed the existing floor geometry from [Yuujiso/aitumap](https://github.com/Yuujiso/aitumap) directly in the application. The original site's React state has no classroom deep-link API. DayPact therefore bundles reviewed SVG floor plans under the upstream MIT license, with attribution, instead of loading a third-party iframe, script, analytics tag or live SVG response.
+
+The lesson's effective room (including a dated room override) selects a floor and highlights a room from the local index. `C1.1.366P`, for example, is on floor 3 in block C1.1; the block number is not the floor. Matching accepts a bounded canonical room code and known descriptive suffixes. Exact matches take priority. A unique same-block, same-number match can be shown with a visible source-label notice when a suffix differs. The upstream map calls `C1.2.221K` **C1.2.221P**; DayPact does not silently rename the timetable or assert which label is current. Unknown or ambiguous rooms have no guessed marker.
+
+The map supports touch pan/pinch, zoom controls and return to the lesson room, inside the lesson sheet. The bundled geometry is covered by the app shell's build-asset precache, so it is available offline after the updated shell has installed. No location permission is required. The upstream geometry dates from 2023 and may not reflect later building changes; it is not indoor positioning or turn-by-turn routing. Source provenance and the MIT notice accompany the vendored files.
+
+## Astana offline map
 
 DayPact renders an actual OpenStreetMap/Protomaps vector extract with MapLibre GL JS. It does not use 2GIS assets or scrape public OpenStreetMap raster tiles. No map-provider account or API key is required for the checked-in package.
 

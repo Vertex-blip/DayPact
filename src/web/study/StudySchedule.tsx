@@ -38,6 +38,7 @@ import {
   type StudyOccurrenceGroup,
 } from '../../shared/studyTime';
 import { studyDateLabel, studyTexts, studyWeekNames } from './texts';
+import { CampusMap } from './campus/CampusMap';
 
 export function studySafeLink(value: string): string | null {
   if (!value) return null;
@@ -765,6 +766,9 @@ export function StudyLessonDetails({
       <p>
         <BookOpen size={17} />
         {t[group.kind]}
+        <span>
+          · {group.startTime}–{group.endTime}
+        </span>
       </p>
       {group.note && <p className="study-day-note">{group.note}</p>}
       {group.cancelled && <p className="study-error">{t.cancelled}</p>}
@@ -773,6 +777,9 @@ export function StudyLessonDetails({
           {t.openOnline}
           <ArrowUpRight size={18} />
         </a>
+      )}
+      {group.format === 'campus' && (
+        <CampusMap key={group.room} room={group.room} campus={group.campus} locale={locale} />
       )}
       <div className="study-detail-slots">
         {group.items.map((item) => (
